@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <Nullable>enable</Nullable>
+    <Version>0.1.0-alpha.4</Version>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <Authors>DapperGuard contributors</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>dapper;roslyn;analyzer;tsql;sqlserver;codefix</PackageTags>
+    <PackageReleaseNotes>Adds DG004 duplicate column detection and a DG002 quick fix for inline anonymous parameters.</PackageReleaseNotes>
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <RepositoryType Condition="'$(RepositoryUrl)' != ''">git</RepositoryType>
+    <Description>Roslyn analyzer for Dapper. Catch missing parameters, unused bindings, misspelled aliases and duplicate result columns in T-SQL.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <AdditionalFiles Include="AnalyzerReleases.*.md"/>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.8.0" PrivateAssets="all"/>
+    <PackageReference Include="Microsoft.SqlServer.TransactSql.ScriptDom" Version="161.8901.0" GeneratePathProperty="true" PrivateAssets="all"/>
+    <None Include="../THIRD-PARTY.txt" Pack="true" PackagePath="/"/>
+    <None Update="NUGET.md" Pack="true" PackagePath="/README.md"/>
+    <None Include="$(OutputPath)$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs"/>
+    <None Include="$(PkgMicrosoft_SqlServer_TransactSql_ScriptDom)/lib/netstandard2.0/Microsoft.SqlServer.TransactSql.ScriptDom.dll" Pack="true" PackagePath="analyzers/dotnet/cs"/>
+  </ItemGroup>
+</Project>
