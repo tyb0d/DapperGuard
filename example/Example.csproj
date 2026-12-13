@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <DefineConstants Condition="'$(Compare)' == 'true'">COMPARE</DefineConstants>
+    <InterceptorsPreviewNamespaces>$(InterceptorsPreviewNamespaces);Dapper.AOT</InterceptorsPreviewNamespaces>
+    <RestoreAdditionalProjectSources>$(MSBuildThisFileDirectory)../artifacts</RestoreAdditionalProjectSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.66"/>
+    <PackageReference Include="Dapper.AOT" Version="1.1.0" Condition="'$(Compare)' == 'true'"/>
+    <PackageReference Include="DapperGuard" Version="0.1.0-alpha.4" PrivateAssets="all" Condition="'$(Compare)' != 'true'"/>
+  </ItemGroup>
+</Project>
