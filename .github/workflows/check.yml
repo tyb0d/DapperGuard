@@ -1,0 +1,27 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet run --project tests
+      - run: dotnet pack src -c Release -o artifacts
+      - name: Verify packaged diagnostic
+        run: |
+          dotnet build example | tee build.log
+          grep -q 'warning DG001:' build.log
+          grep -q 'warning DG002:' build.log
+          grep -q 'warning DG004:' build.log
+      - run: python3 tests/install.py
+      - run: dotnet run --project verification
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DapperGuard-preview
+          path: artifacts/*.nupkg
+          if-no-files-found: error

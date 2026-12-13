@@ -1,0 +1,62 @@
+name: Publish DapperGuard preview
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact prerelease version from src/DapperGuard.csproj
+        required: true
+        type: string
+      nuget_user:
+        description: NuGet profile name (never an API key)
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Verify requested preview
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]
+          test "$VERSION" = "$(dotnet msbuild src/DapperGuard.csproj -getProperty:Version)"
+      - run: dotnet run --project tests
+      - run: dotnet run --project verification
+      - run: dotnet pack src -c Release -o artifacts -warnaserror -p:RepositoryUrl="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+      - run: python3 tests/install.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validated-preview
+          path: artifacts/DapperGuard.${{ inputs.version }}.nupkg
+          if-no-files-found: error
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-preview
+          path: artifacts
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ inputs.nuget_user }}
+      - name: Push the tested package to NuGet.org
+        env:
+          VERSION: ${{ inputs.version }}
+          KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "artifacts/DapperGuard.$VERSION.nupkg" --api-key "$KEY" --source https://api.nuget.org/v3/index.json
