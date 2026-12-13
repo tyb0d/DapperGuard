@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <DefineConstants>SCAN</DefineConstants>
+    <NoWarn>$(NoWarn);RS1036;RS2008</NoWarn>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../src/AliasAnalyzer.cs" Link="AliasAnalyzer.cs"/>
+    <Compile Include="../src/Parameters.cs" Link="Parameters.cs"/>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.8.0"/>
+    <PackageReference Include="Microsoft.SqlServer.TransactSql.ScriptDom" Version="161.8901.0"/>
+    <PackageReference Include="Dapper" Version="2.1.66"/>
+  </ItemGroup>
+</Project>
