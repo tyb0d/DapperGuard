@@ -34,7 +34,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: validated-preview
-          path: artifacts/DapperGuard.${{ inputs.version }}.nupkg
+          path: artifacts/Tyb0d.DapperGuard.${{ inputs.version }}.nupkg
           if-no-files-found: error
   publish:
     needs: validate
@@ -59,4 +59,4 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
           KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
-        run: dotnet nuget push "artifacts/DapperGuard.$VERSION.nupkg" --api-key "$KEY" --source https://api.nuget.org/v3/index.json
+        run: dotnet nuget push "artifacts/Tyb0d.DapperGuard.$VERSION.nupkg" --api-key "$KEY" --source https://api.nuget.org/v3/index.json
