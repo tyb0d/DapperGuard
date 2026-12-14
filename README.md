@@ -2,6 +2,19 @@
 
 Catch T-SQL mapping mistakes in Dapper calls during a C# build. DapperGuard runs locally as a Roslyn analyzer and needs no database connection.
 
+## Install from NuGet
+
+In a C# project that uses Dapper and SQL Server, run the following with the .NET 8 SDK or later.
+
+```sh
+dotnet add package Tyb0d.DapperGuard --version 0.1.0-alpha.4
+dotnet build
+```
+
+The [NuGet preview](https://www.nuget.org/packages/Tyb0d.DapperGuard/0.1.0-alpha.4) runs during the build. If you already installed the local `DapperGuard` package, remove it before adding `Tyb0d.DapperGuard`.
+
+## Two mistakes in one query
+
 ![A Dapper build with DG001 and DG002, followed by the corrected code](docs/demo.gif)
 
 ```csharp
@@ -25,7 +38,7 @@ db.Query<UserDto>(
 | DG003 | Info | An anonymous member the query never uses | Review the caller |
 | DG004 | Warning | Repeated result names such as two columns called Id | Choose distinct names for your model |
 
-## Try the preview
+## Run the example from source
 
 Use .NET 8 SDK or later. Tested with SDK 8.0.419, Roslyn 4.8 and Dapper 2.1.66. The release ZIP includes the package in `artifacts`. From a source checkout, pack it first.
 
@@ -36,7 +49,7 @@ dotnet build example
 
 The example intentionally triggers DG001, DG002 and DG004. Open the example in a Roslyn-compatible editor and look for a quick action on the alias or the mismatched anonymous member. Review proposed edits before applying them.
 
-### Install the local package
+### Alternative local installation
 
 In a project that already references Dapper, replace the path below with the absolute path to the unpacked artifacts directory.
 
@@ -63,6 +76,10 @@ dotnet_diagnostic.DG004.severity = none
 **Result columns.** DG001 and DG004 inspect a single explicit SELECT list for a class with a parameterless constructor and writable members. Matching ignores case. DG001 looks for one insertion, deletion, substitution or adjacent swap in an alias of at least three characters with one plausible unselected member. DG004 compares output names, including bare columns from joins. It skips multi-mapping and wildcard projections. For example, `SELECT u.Id, t.Id` needs distinct names if both IDs belong on one object.
 
 **Limits.** The analyzer reads constant SQL and simple single-use local variables up to 65,536 characters, including inline CommandDefinition calls. It skips runtime-built SQL, stored procedures, unknown parameter types such as DynamicParameters, and syntax the T-SQL parser cannot parse, including some Dapper list expansions. Custom type maps and global underscore matching can cause misleading suggestions. The analyzer recognizes an explicit MatchNamesWithUnderscores assignment immediately before a query. It cannot verify the database schema, infer business intent or guarantee a query is correct.
+
+## Found a false positive or a missed warning?
+
+[Open an issue](https://github.com/tyb0d/DapperGuard/issues/new) with a small C# example, the SQL, the result type, and what you expected from the build. Replace real data and private schema names with fictional examples. Leave out connection strings and credentials.
 
 ## Verify locally
 
