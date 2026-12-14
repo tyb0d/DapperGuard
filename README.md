@@ -4,6 +4,8 @@
 
 Catch T-SQL mapping mistakes in Dapper calls during a C# build. DapperGuard runs locally as a Roslyn analyzer and needs no database connection.
 
+[What DapperGuard found in 100 repositories](CASE-STUDY.md) · Two reproduced bugs, one intentional mismatch and the limits of the survey.
+
 ## Install from NuGet
 
 In a C# project that uses Dapper and SQL Server, run the following with the .NET 8 SDK or later.
