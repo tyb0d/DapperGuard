@@ -1,5 +1,31 @@
 # DapperGuard source survey
 
+## 100-repository compatibility survey
+
+[Download all 100 results and commit IDs](survey100.csv). The analyzer resolved 3,600 Dapper calls across 18,219 C# files. It could compare parameters on 989 calls. Of those, 462 calls in 40 repositories supplied or referenced a parameter. Column checks covered 208 explicit projections. These are coverage measurements, not user counts.
+
+| Rule | Reports |
+| --- | ---: |
+| DG001 alias suggestion | 1 |
+| DG002 missing parameter | 3 |
+| DG003 unused parameter | 5 |
+| DG004 duplicate column | 0 |
+
+Nine diagnostics across seven repositories include intentional test cases and repeated examples. They do not establish nine bugs.
+
+One example illustrates why DG003 can matter. In a synthetic SQLite test with Canada and France, a filter using `LIKE '%@Country%'` returned zero rows when searching for `anad`. The quoted token is literal text. With `LIKE @Country` and the argument `new { Country = $"%{country}%" }`, the same test returned Canada. The test demonstrates the binding behavior in isolation.
+
+### Sample and reproduction
+
+We retained 28 original rows with a bound Dapper call and added 72 distinct revisions with at least one bound call. New candidates came from star-sorted GitHub results for non-archived C# repositories tagged dapper, size 10–5,500 KB. We filtered for a recognized license, a Dapper import and a readable archive. The sample favors small projects and includes tests, examples and non-SQL Server code. No third-party project was built or run. The original 30-project results are preserved below.
+
+To reproduce this sample with the same scanner, run the following from a clean checkout in a POSIX shell. The manifest includes the two fields used by the download script. Use a separate archive cache to avoid mixing revisions.
+
+```sh
+SURVEY_MANIFEST=survey100.csv EXPANDED=1 python3 scan/reproduce.py scan/archives/100 > results100.csv 2> review100.log
+cut -d, -f1-16 scan/survey100.csv | diff - results100.csv
+```
+
 ## Alpha 4
 
 The [expanded rerun](alpha4-expanded.csv) covered the same 30 revisions and 12,994 files. Of 2,347 bound calls, 764 supported parameter comparisons, 322 supplied or referenced a parameter and 174 had explicit result projections checked for duplicates. 140 of those projections contained aliases.
