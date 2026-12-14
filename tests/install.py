@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 root = Path(__file__).resolve().parents[1]
 version = ET.parse(root / "src/DapperGuard.csproj").findtext(".//Version")
 source = root / "artifacts"
-if not (source / f"DapperGuard.{version}.nupkg").is_file():
+if not (source / f"Tyb0d.DapperGuard.{version}.nupkg").is_file():
     raise SystemExit("Run dotnet pack src -o artifacts first")
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
     run("new", "classlib", "--name", "Consumer", "--output", ".", "--framework", "net8.0", "--no-restore")
     run("add", "package", "Dapper", "--version", "2.1.66")
-    run("add", "package", "DapperGuard", "--version", version, "--source", str(source))
+    run("add", "package", "Tyb0d.DapperGuard", "--version", version, "--source", str(source))
     (folder / ".editorconfig").write_text("root = true\n[*.cs]\ndotnet_diagnostic.DG003.severity = warning\n")
     sample = (root / "example/Example.cs").read_text()
     code = folder / "Class1.cs"
