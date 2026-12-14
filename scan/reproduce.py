@@ -11,7 +11,7 @@ root = Path(__file__).resolve().parent
 cache = Path(sys.argv[1] if len(sys.argv)>1 else root / 'archives').resolve()
 cache.mkdir(parents=True, exist_ok=True)
 files = []
-with (root / 'sources.csv').open() as f:
+with (root / os.environ.get('SURVEY_MANIFEST', 'sources.csv')).open() as f:
     for row in csv.DictReader(f):
         repo, commit = row['repo'], row['commit']
         archive = cache / (repo.replace('/', '__') + '.zip')

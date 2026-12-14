@@ -5,6 +5,7 @@
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
     <Nullable>enable</Nullable>
     <Version>0.1.0-alpha.4</Version>
+    <PackageId>Tyb0d.DapperGuard</PackageId>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <Authors>DapperGuard contributors</Authors>

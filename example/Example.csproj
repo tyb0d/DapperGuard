@@ -8,6 +8,6 @@
   <ItemGroup>
     <PackageReference Include="Dapper" Version="2.1.66"/>
     <PackageReference Include="Dapper.AOT" Version="1.1.0" Condition="'$(Compare)' == 'true'"/>
-    <PackageReference Include="DapperGuard" Version="0.1.0-alpha.4" PrivateAssets="all" Condition="'$(Compare)' != 'true'"/>
+    <PackageReference Include="Tyb0d.DapperGuard" Version="0.1.0-alpha.4" PrivateAssets="all" Condition="'$(Compare)' != 'true'"/>
   </ItemGroup>
 </Project>

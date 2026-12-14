@@ -1,5 +1,7 @@
 # DapperGuard
 
+[![Build](https://github.com/tyb0d/DapperGuard/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/tyb0d/DapperGuard/actions/workflows/check.yml) [![NuGet preview](https://img.shields.io/nuget/vpre/Tyb0d.DapperGuard.svg)](https://www.nuget.org/packages/Tyb0d.DapperGuard) [![Downloads](https://img.shields.io/nuget/dt/Tyb0d.DapperGuard.svg)](https://www.nuget.org/packages/Tyb0d.DapperGuard#versions-body-tab)
+
 Catch T-SQL mapping mistakes in Dapper calls during a C# build. DapperGuard runs locally as a Roslyn analyzer and needs no database connection.
 
 ## Install from NuGet
@@ -40,7 +42,7 @@ db.Query<UserDto>(
 
 ## Run the example from source
 
-Use .NET 8 SDK or later. Tested with SDK 8.0.419, Roslyn 4.8 and Dapper 2.1.66. The release ZIP includes the package in `artifacts`. From a source checkout, pack it first.
+Use .NET 8 SDK or later. Tested with SDK 8.0.419, Roslyn 4.8 and Dapper 2.1.66. From a source checkout, pack the analyzer before building the example.
 
 ```sh
 dotnet pack src -c Release -o artifacts
@@ -51,10 +53,10 @@ The example intentionally triggers DG001, DG002 and DG004. Open the example in a
 
 ### Alternative local installation
 
-In a project that already references Dapper, replace the path below with the absolute path to the unpacked artifacts directory.
+Use a clean package cache when testing a local build of an already published version. Replace the path below with the absolute path to the artifacts directory from the source build. The original GitHub alpha.4 download used the older local ID `DapperGuard`.
 
 ```sh
-dotnet add package DapperGuard --version 0.1.0-alpha.4 --source "/path/to/artifacts"
+dotnet add package Tyb0d.DapperGuard --version 0.1.0-alpha.4 --source "/path/to/artifacts"
 ```
 
 Keep the local package source available for clean restores. To avoid passing the analyzer to downstream projects, use `PrivateAssets="all"` on the package reference. This package has no application runtime dependencies.
@@ -93,7 +95,7 @@ python3 example/compare.py
 
 The first command runs the local regression suite. The second exercises parameter binding on synthetic SQLite data in memory. The public cases script downloads three pinned source archives and repeats the regression suite with six additional cases. The last two commands need the packed analyzer. The install test uses a temporary project and a fresh package cache. The comparison builds each example separately with Dapper.AOT and DapperGuard.
 
-The source distribution includes the 30-repository survey in `scan/README.md`, results in CSV format and reproduction instructions. The survey uses partial compilations and does not execute third-party projects.
+The [100-repository survey](scan/README.md) covers 3,600 Dapper calls and includes pinned revisions, results and reproduction instructions. The survey uses partial compilations and does not execute third-party projects.
 
 ## License
 
